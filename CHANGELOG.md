@@ -1,3 +1,9 @@
+## [1.24.1](https://github.com/Capricornus007/morphe-patches/compare/v1.24.0...v1.24.1) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **Battery Guru:** 2.5.1.5 區分計費倉庫與 SettingsEntity，修正 Unlock Premium 找不到/歧義 ([d53dbd3](https://github.com/Capricornus007/morphe-patches/commit/d53dbd3592c14ada2a8ba5870b0c4a50a1e0a0c9))
+
 ## [1.24.0](https://github.com/rushiforai/morphe-patches/compare/v1.23.1...v1.24.0) (2026-12-16)
 
 ### 🐛 Bug Fixes
