@@ -48,8 +48,21 @@ val batteryGuruUnlockPremiumPatch = bytecodePatch(
         // Anchored by "last_product_id" — a stable SharedPreferences key.
         // Play:      hm5  (v2.5.0.6)
         // Community: ub1  (v2.5.0.5)
-        val billingRepo = classDefByStrings("last_product_id").singleOrNull()
-            ?: throw PatchException("Battery Guru: billing repository not found or ambiguous.")
+        // 2026-12-24（2.5.1.5 / versionCode 750）：App 新增 SettingsEntity 相關
+        // 的 Room/SQLite 遷移類別，其 <clinit>／方法字串也含 "last_product_id"、
+        // "video_time"、"rewarded_ad_count"，原查詢 classDefByStrings("last_product_id")
+        // 會同時命中兩個類別（singleOrNull() 回 null → PatchException）。
+        // 真正的計費倉庫必須同時擁有這三個鍵，且含訂閱商品字串；用它篩掉資料庫類別。
+        val billingCandidates = classDefByStrings("last_product_id").filter { classDef ->
+            val literals = classDef.methods.flatMap { it.stringLiterals() }.toSet()
+            "video_time" in literals &&
+                "rewarded_ad_count" in literals &&
+                "one_year_subscription" in literals
+        }
+        val billingRepo = billingCandidates.singleOrNull()
+            ?: throw PatchException(
+                "Battery Guru: billing repository not found or ambiguous (${billingCandidates.size} candidates).",
+            )
         val billingStrings = billingRepo.methods.flatMap { it.stringLiterals() }.toSet()
         if ("video_time" !in billingStrings || "rewarded_ad_count" !in billingStrings) {
             throw PatchException("Battery Guru: billing repository key check failed.")
