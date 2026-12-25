@@ -1,3 +1,16 @@
+## [1.24.2](https://github.com/Capricornus007/morphe-patches/compare/v1.24.1...v1.24.2) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* generatePatchesList 傳入 jar 路徑參數（Morphe Patcher 2.9.2 的 PatchListGenerator 介面） ([b57c1ab](https://github.com/Capricornus007/morphe-patches/commit/b57c1abc5a744695bec7c636e7384e468bb6340d))
+* 更新 PatchListGenerator 以相容 Patcher 2.9.2-dev.3（Patch 非泛型、無 dependencies、新增 category／formFactor） ([b25841a](https://github.com/Capricornus007/morphe-patches/commit/b25841aa8860a30bb745f9c273d8406e3acda727))
+* 適配 Morphe Patcher 2.9.2-dev.3（Fingerprint.definingClass 改為 Fingerprint.match()） ([358d672](https://github.com/Capricornus007/morphe-patches/commit/358d672a3e227240eba37cb66590acb4a8581bb6))
+
+### 🚀 Updated App Support
+
+* Gradle wrapper 9.9.4（software.morphe.patches 2.3.1 需要 Gradle >= 9.6.0） ([d4e1665](https://github.com/Capricornus007/morphe-patches/commit/d4e16656e217bf5dc3a4aef4ddb26025dcf9cd28))
+* 對齊 Morphe Patcher 2.9.2-dev.3 與 software.morphe.patches 2.3.1 ([6dc27f3](https://github.com/Capricornus007/morphe-patches/commit/6dc27f3406173b7c8e259699ffdfd21934f7499f))
+
 ## [1.24.1](https://github.com/Capricornus007/morphe-patches/compare/v1.24.0...v1.24.1) (2026-12-24)
 
 ### 🐛 Bug Fixes
