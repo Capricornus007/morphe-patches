@@ -51,7 +51,7 @@ val scoopzUnlockDramaPatch = bytecodePatch(
         // ── Layer 1: episode play gate ────────────────────────────────────────
         // onboarding/a.x(int chaptId)V — bypass chaptId > unlock_count lock branch.
         EpisodePlayGateFingerprint
-            .match(classDefBy(EpisodePlayGateFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -63,7 +63,7 @@ val scoopzUnlockDramaPatch = bytecodePatch(
         // GlobalDataCache.updateIaaDramaUnlockIdx(dramaId, idx)V
         // Store Integer.MAX_VALUE so the map always reports full unlock.
         UpdateUnlockIdxFingerprint
-            .match(classDefBy(UpdateUnlockIdxFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

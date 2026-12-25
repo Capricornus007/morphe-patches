@@ -17,7 +17,7 @@ val shexaUnlockProPatch = bytecodePatch(
         // Primary billing gate queried throughout the billing flow and ad decision logic.
         runCatching {
             PremiumHelperHasActivePurchaseFingerprint
-                .match(classDefBy(PremiumHelperHasActivePurchaseFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.addInstructions(
             0,
@@ -31,7 +31,7 @@ val shexaUnlockProPatch = bytecodePatch(
         // Runtime flag set after billing validation; read by ad display logic.
         runCatching {
             PremiumHelperIsPremiumFingerprint
-                .match(classDefBy(PremiumHelperIsPremiumFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.addInstructions(
             0,

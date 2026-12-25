@@ -38,7 +38,7 @@ val speedtestUnlockAdFreePatch = bytecodePatch(
     execute {
         fun forceTrue(vararg fps: app.morphe.patcher.Fingerprint) {
             fps.forEach { fp ->
-                runCatching { fp.match(classDefBy(fp.definingClass!!)).method }
+                runCatching { fp.match().method }
                     .getOrNull()
                     ?.apply {
                         if (implementation == null) return@apply

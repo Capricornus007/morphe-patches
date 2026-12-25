@@ -27,7 +27,7 @@ val canvaRemoveWatermarkPatch = bytecodePatch(
             VideoFileReferenceWatermarkedFingerprint,
             MediaFileWatermarkedFingerprint
         ).forEach { fp ->
-            fp.match(classDefBy(fp.definingClass!!))
+            fp.match()
                 .method
                 .apply {
                     if (implementation == null) return@apply

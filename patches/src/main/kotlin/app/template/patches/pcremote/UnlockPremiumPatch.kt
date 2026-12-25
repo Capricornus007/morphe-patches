@@ -26,7 +26,7 @@ val pcRemoteUnlockPremiumPatch = bytecodePatch(
 
     execute {
         LoggedInUserIsPremiumFingerprint
-            .match(mutableClassDefBy(LoggedInUserIsPremiumFingerprint.definingClass!!))
+            .match()
             .method.apply {
                 removeInstructions(0, instructions.count())
                 addInstructions(

@@ -21,7 +21,7 @@ val unlockDonationPatch = bytecodePatch(
 
     execute {
         DonationStatusFingerprint
-            .match(classDefBy(DonationStatusFingerprint.definingClass!!))
+            .match()
             .method
             .addInstructions(0, "const-string v0, \"yes\"\nreturn-object v0")
     }

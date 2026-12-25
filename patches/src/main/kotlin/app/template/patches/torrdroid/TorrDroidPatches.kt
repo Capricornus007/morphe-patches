@@ -20,7 +20,7 @@ val torrDroidRemoveAdsPatch = bytecodePatch(
         // always write true. Chain: c:Z → V9/m.d:Z → MainActivity.j:Z
         runCatching {
             adFreeInitFingerprint
-                .match(classDefBy(adFreeInitFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             if (implementation == null) return@apply
@@ -45,7 +45,7 @@ val torrDroidRemoveAdsPatch = bytecodePatch(
         // the flag to true on startup; this just prevents it being reset.
         runCatching {
             purchaseProcessorFingerprint
-                .match(classDefBy(purchaseProcessorFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             if (implementation == null) return@apply

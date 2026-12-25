@@ -22,7 +22,7 @@ val windscribeUnlockPremiumPatch = bytecodePatch(
             SessionUserClassFingerprint,
             SessionReBillFingerprint
         ).forEach { fingerprint ->
-            fingerprint.match(classDefBy(fingerprint.definingClass!!)).method.addInstructions(
+            fingerprint.match().method.addInstructions(
                 0,
                 """
                 const/4 v0, 0x1
@@ -35,7 +35,7 @@ val windscribeUnlockPremiumPatch = bytecodePatch(
 
         listOf(LoginTrafficMaxFingerprint, RegistrationTrafficMaxFingerprint, SessionTrafficMaxFingerprint)
             .forEach { fingerprint ->
-                fingerprint.match(classDefBy(fingerprint.definingClass!!)).method.addInstructions(
+                fingerprint.match().method.addInstructions(
                     0,
                     """
                     const-string v0, "-1"
@@ -45,13 +45,13 @@ val windscribeUnlockPremiumPatch = bytecodePatch(
             }
 
         SessionPremiumExpiryFingerprint
-            .match(classDefBy(SessionPremiumExpiryFingerprint.definingClass!!))
+            .match()
             .method
             .addInstructions(0, "const-string v0, \"2099-12-31\"\nreturn-object v0")
 
         listOf(LocationPremiumOnlyFingerprint, LocationPremiumOnlyComponentFingerprint)
             .forEach { fingerprint ->
-                fingerprint.match(classDefBy(fingerprint.definingClass!!)).method.addInstructions(
+                fingerprint.match().method.addInstructions(
                     0,
                     "const/4 v0, 0x0\nreturn v0"
                 )

@@ -18,7 +18,7 @@ val vizMangaUnlockPremiumPatch = bytecodePatch(
         // Patch 1: f62.x(Context, String)Z — always return true (active subscription)
         runCatching {
             VmSubscriptionCheckFingerprint
-                .match(classDefBy(VmSubscriptionCheckFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             if (implementation == null) return@apply
@@ -36,7 +36,7 @@ val vizMangaUnlockPremiumPatch = bytecodePatch(
         // Patch 2: f62.u(Context, String)J — return a far-future expiry timestamp (year 2099)
         runCatching {
             VmSubscriptionExpiryFingerprint
-                .match(classDefBy(VmSubscriptionExpiryFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             if (implementation == null) return@apply

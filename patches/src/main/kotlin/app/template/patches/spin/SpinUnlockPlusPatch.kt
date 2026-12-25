@@ -17,7 +17,7 @@ val spinUnlockPlusPatch = bytecodePatch(
     execute {
         fun replaceWith(fingerprint: Fingerprint, instructions: String) {
             fingerprint
-                .match(classDefBy(fingerprint.definingClass!!))
+                .match()
                 .method
                 .apply {
                     clearBody()

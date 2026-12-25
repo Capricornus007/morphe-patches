@@ -50,7 +50,7 @@ val policeScannerUnlockPatch = bytecodePatch(
     execute {
         // ── Layer 1: purchase expiry ──────────────────────────────────────────
         PurchaseValidityFingerprint
-            .match(classDefBy(PurchaseValidityFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 removeInstructions(0, instructions.count())
@@ -66,7 +66,7 @@ val policeScannerUnlockPatch = bytecodePatch(
         // ── Layer 2: PremiumStatus constructor ────────────────────────────────
         // Swap iput-boolean p1 (register 1) → iput-boolean v0 (register 0 = 0x1).
         PremiumStatusConstructorFingerprint
-            .match(classDefBy(PremiumStatusConstructorFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 val idx = instructions.indexOfFirst { instr ->
@@ -81,7 +81,7 @@ val policeScannerUnlockPatch = bytecodePatch(
         // v1 is the raw cursor.getInt(0) value; forcing 1 makes entitled=true
         // without altering try-catch ranges or cursor lifecycle.
         DbReaderCallFingerprint
-            .match(classDefBy(DbReaderCallFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 // Instruction 11 = "move-result v1" after second cursor.getInt call

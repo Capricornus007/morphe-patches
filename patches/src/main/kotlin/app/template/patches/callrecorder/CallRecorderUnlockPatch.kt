@@ -64,7 +64,7 @@ val callRecorderUnlockPatch = bytecodePatch(
 
         // rewardIsActive()Z (private instance) — no try/catch, safe to replace
         RewardIsActiveInstanceFingerprint
-            .match(classDefBy(RewardIsActiveInstanceFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -74,7 +74,7 @@ val callRecorderUnlockPatch = bytecodePatch(
 
         // rewardIsActive(Context)Z (public static) — no try/catch, safe to replace
         RewardIsActiveStaticFingerprint
-            .match(classDefBy(RewardIsActiveStaticFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -84,7 +84,7 @@ val callRecorderUnlockPatch = bytecodePatch(
 
         // isMaxViewsLimitReached(Context)Z — no try/catch, safe to replace
         IsMaxViewsLimitReachedFingerprint
-            .match(classDefBy(IsMaxViewsLimitReachedFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -94,7 +94,7 @@ val callRecorderUnlockPatch = bytecodePatch(
 
         // shouldDiscard(Context, Preferences, long)Z — HAS try/catch: prepend only
         ShouldDiscardStaticFingerprint
-            .match(classDefBy(ShouldDiscardStaticFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -103,7 +103,7 @@ val callRecorderUnlockPatch = bytecodePatch(
 
         // shouldShowPromo(Context, Preferences)Pair — HAS try/catch: prepend only
         ShouldShowPromoFingerprint
-            .match(classDefBy(ShouldShowPromoFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

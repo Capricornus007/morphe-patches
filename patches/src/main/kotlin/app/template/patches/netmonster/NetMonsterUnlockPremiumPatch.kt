@@ -22,7 +22,7 @@ val netMonsterUnlockPremiumPatch = bytecodePatch(
         // Replacing the body emits true to er/o.f (isPremium StateFlow).
         runCatching {
             SubscriptionActiveFlowFingerprint
-                .match(classDefBy(SubscriptionActiveFlowFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             if (implementation == null) return@apply
@@ -48,7 +48,7 @@ val netMonsterUnlockPremiumPatch = bytecodePatch(
         // Note: using definingClass + name only (no strings filter) for reliable match.
         runCatching {
             SubscriptionRepositoryPermissionGateFingerprint
-                .match(classDefBy(SubscriptionRepositoryPermissionGateFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.addInstructions(0, "return-void")
 
@@ -58,7 +58,7 @@ val netMonsterUnlockPremiumPatch = bytecodePatch(
         // If p1 is null, inject OffsetDateTime.now(UTC).plusYears(50) to always show active.
         runCatching {
             SubscriptionExpiryEmitFingerprint
-                .match(classDefBy(SubscriptionExpiryEmitFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.addInstructions(
             0,
@@ -80,7 +80,7 @@ val netMonsterUnlockPremiumPatch = bytecodePatch(
         // original cert and API key (com.google.android.geo.API_KEY) for this package.
         runCatching {
             NetMonsterAppOnCreateFingerprint
-                .match(classDefBy(NetMonsterAppOnCreateFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.addInstructions(
             0,

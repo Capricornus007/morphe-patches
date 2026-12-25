@@ -14,7 +14,7 @@ val yatriUnlockVipPatch = bytecodePatch(
     execute {
         // Layer 1: DataStore plan status → always true (ads, VIP logo, feature gates)
         UserActivePlanStatusFingerprint
-            .match(classDefBy(UserActivePlanStatusFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -30,7 +30,7 @@ val yatriUnlockVipPatch = bytecodePatch(
         // Layer 2: DB active plan query → return dummy model with future end_date
         // Uses no-arg constructor + setters to stay within .locals 7 budget
         ActivePlanDaoFingerprint
-            .match(classDefBy(ActivePlanDaoFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

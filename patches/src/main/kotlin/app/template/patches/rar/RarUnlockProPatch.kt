@@ -48,7 +48,7 @@ val rarUnlockProPatch = bytecodePatch(
         // ── Layer 1: isSubsPurchased gate ────────────────────────────────────
         // RarPurchase.isSubsPurchased()Z — always return true.
         IsSubsPurchasedFingerprint
-            .match(classDefBy(IsSubsPurchasedFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -65,7 +65,7 @@ val rarUnlockProPatch = bytecodePatch(
         // ── Layer 2: Ad/reminder dialog entry point ──────────────────────────
         // AdsNotify.show(AppCompatActivity)V — suppress all reminder dialogs.
         AdsNotifyShowFingerprint
-            .match(classDefBy(AdsNotifyShowFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

@@ -35,7 +35,7 @@ val unlockPremiumPatch = bytecodePatch(
     execute {
         // ── Layer 1: gc.c0.g — master isPremium gate ─────────────────────────
         IsPremiumFingerprint
-            .match(classDefBy(IsPremiumFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -51,7 +51,7 @@ val unlockPremiumPatch = bytecodePatch(
 
         // ── Layer 2: gc.c0.d — ispremium_lifetime_v5 reader ──────────────────
         IsLifetimeV5Fingerprint
-            .match(classDefBy(IsLifetimeV5Fingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

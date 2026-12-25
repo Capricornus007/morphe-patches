@@ -28,11 +28,11 @@ val pialyticUnlockAllPatch = bytecodePatch(
         // Primary entry point - dismiss Activity immediately to block paywall/error UI
         runCatching {
             LicenseActivityOnCreateFingerprint
-                .match(classDefBy(LicenseActivityOnCreateFingerprint.definingClass!!))
+                .match()
                 .method.apply {
                     if (implementation == null) return@apply
                     removeInstructions(0, instructions.count())
-                    addInstructions(0, dismissActivity(LicenseActivityOnCreateFingerprint.definingClass!!))
+                    addInstructions(0, dismissActivity(LicenseActivityOnCreateFingerprint.classDefOrNull!!.type))
                 }
         }
 
@@ -44,7 +44,7 @@ val pialyticUnlockAllPatch = bytecodePatch(
             CloseAppFingerprint
         ).forEach { fp ->
             runCatching {
-                fp.match(classDefBy(fp.definingClass!!)).method.apply {
+                fp.match().method.apply {
                     if (implementation == null) return@apply
                     addInstructions(0, "return-void")
                 }
@@ -60,7 +60,7 @@ val pialyticUnlockAllPatch = bytecodePatch(
             LicenseClientProcessResponseFingerprint
         ).forEach { fp ->
             runCatching {
-                fp.match(classDefBy(fp.definingClass!!)).method.apply {
+                fp.match().method.apply {
                     if (implementation == null) return@apply
                     addInstructions(0, "return-void")
                 }
@@ -71,7 +71,7 @@ val pialyticUnlockAllPatch = bytecodePatch(
         // Prevent Google Play billing from initializing
         runCatching {
             BillingServiceInitFingerprint
-                .match(classDefBy(BillingServiceInitFingerprint.definingClass!!))
+                .match()
                 .method.apply {
                     if (implementation == null) return@apply
                     addInstructions(0, "return-void")
@@ -85,7 +85,7 @@ val pialyticUnlockAllPatch = bytecodePatch(
             BillingServiceStartPurchaseFingerprint
         ).forEach { fp ->
             runCatching {
-                fp.match(classDefBy(fp.definingClass!!)).method.apply {
+                fp.match().method.apply {
                     if (implementation == null) return@apply
                     addInstructions(0, "return-void")
                 }
@@ -95,7 +95,7 @@ val pialyticUnlockAllPatch = bytecodePatch(
         // BillingServiceQueryProductDetailsAsync returns CompletableFuture - return null
         runCatching {
             BillingServiceQueryProductDetailsFingerprint
-                .match(classDefBy(BillingServiceQueryProductDetailsFingerprint.definingClass!!))
+                .match()
                 .method.apply {
                     if (implementation == null) return@apply
                     removeInstructions(0, instructions.count())
@@ -108,7 +108,7 @@ val pialyticUnlockAllPatch = bytecodePatch(
         // Returns true to unlock: cloud sync, PDF generation, unlimited projects, etc.
         runCatching {
             ValidatorIsProVersionFingerprint
-                .match(classDefBy(ValidatorIsProVersionFingerprint.definingClass!!))
+                .match()
                 .method.apply {
                     if (implementation == null) return@apply
                     removeInstructions(0, instructions.count())

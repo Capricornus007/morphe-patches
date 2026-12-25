@@ -33,7 +33,7 @@ val blockerHeroUnlockLifetimePatch = bytecodePatch(
     execute {
         // ── Layer 1: isLifetime → true ────────────────────────────────────────
         IsLifetimeFingerprint
-            .match(classDefBy(IsLifetimeFingerprint.definingClass!!))
+            .match()
             .method.apply {
                 clearBody()
                 addInstructions(0, "const/4 v0, 0x1\nreturn v0")
@@ -42,7 +42,7 @@ val blockerHeroUnlockLifetimePatch = bytecodePatch(
         // ── Layer 2: isTakenFromGooglePlay → true ─────────────────────────────
         runCatching {
             IsTakenFromGooglePlayFingerprint
-                .match(classDefBy(IsTakenFromGooglePlayFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             clearBody()
@@ -77,7 +77,7 @@ val blockerHeroUnlockLifetimePatch = bytecodePatch(
         // ── Layer 4: Y3/b.l() → true (logged-in gate) ────────────────────────
         runCatching {
             IsLoggedInFingerprint
-                .match(classDefBy(IsLoggedInFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             clearBody()
@@ -87,7 +87,7 @@ val blockerHeroUnlockLifetimePatch = bytecodePatch(
         // ── Layer 5: Y3/b.j() → 1 (premium user ID) ──────────────────────────
         runCatching {
             GetUserIdFingerprint
-                .match(classDefBy(GetUserIdFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             clearBody()
@@ -97,7 +97,7 @@ val blockerHeroUnlockLifetimePatch = bytecodePatch(
         // ── Layer 6: E4/a.p() → nop (GenericResponse API error toast) ─────────
         runCatching {
             ApiErrorToastFingerprint
-                .match(classDefBy(ApiErrorToastFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             clearBody()
@@ -107,7 +107,7 @@ val blockerHeroUnlockLifetimePatch = bytecodePatch(
         // ── Layer 7: E4/b.p() → nop (Throwable network error toast) ──────────
         runCatching {
             NetworkErrorToastFingerprint
-                .match(classDefBy(NetworkErrorToastFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             clearBody()
@@ -117,7 +117,7 @@ val blockerHeroUnlockLifetimePatch = bytecodePatch(
         // ── Layer 8: p5/f.Q() → return-void (nop all error toasts) ───────────
         runCatching {
             ToastHelperFingerprint
-                .match(classDefBy(ToastHelperFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             clearBody()
@@ -128,7 +128,7 @@ val blockerHeroUnlockLifetimePatch = bytecodePatch(
         // At instr 30: v1=partner type, v3=j4/w, v3.h=Y3/b. v6/v7 free here.
         runCatching {
             SetAccountabilityPartnerFingerprint
-                .match(classDefBy(SetAccountabilityPartnerFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             addInstructions(
@@ -169,7 +169,7 @@ val blockerHeroUnlockLifetimePatch = bytecodePatch(
         // clearBody() + addInstructions replaces the static init with minimal code.
         runCatching {
             PartnerTypeListFingerprint
-                .match(classDefBy(PartnerTypeListFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             ensureRegisters(2)

@@ -22,7 +22,7 @@ val transitUnlockRoyalePatch = bytecodePatch(
     execute {
         // Layer 1: isActive() getter -> always return true
         RoyaleIsActiveFingerprint
-            .match(classDefBy(RoyaleIsActiveFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 removeInstructions(0, instructions.count())
@@ -31,7 +31,7 @@ val transitUnlockRoyalePatch = bytecodePatch(
 
         // Layer 2: force activate_royale_subscription feature flag to true
         FetchSubscriptionStatusFingerprint
-            .match(classDefBy(FetchSubscriptionStatusFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 val idx = instructions.indexOfFirst {
@@ -47,7 +47,7 @@ val transitUnlockRoyalePatch = bytecodePatch(
         // Layer 3: inject TransitHelper.init() in TransitApp.onCreate()
         // to spoof original signing cert + Maps API key for re-signed APKs
         TransitAppOnCreateFingerprint
-            .match(classDefBy(TransitAppOnCreateFingerprint.definingClass!!))
+            .match()
             .method
             .addInstructions(
                 0,

@@ -32,7 +32,7 @@ val nzb360UnlockAllAccessPatch = bytecodePatch(
         fun forceBoolean(value: Boolean, vararg fps: Fingerprint) {
             val body = if (value) "const/4 v0, 0x1\nreturn v0" else "const/4 v0, 0x0\nreturn v0"
             fps.forEach { fp ->
-                runCatching { fp.match(classDefBy(fp.definingClass!!)).method }.getOrNull()?.apply {
+                runCatching { fp.match().method }.getOrNull()?.apply {
                     if (implementation == null) return@apply
                     removeInstructions(0, instructions.count())
                     addInstructions(0, body)
@@ -46,7 +46,7 @@ val nzb360UnlockAllAccessPatch = bytecodePatch(
         // Default Upgrade Center to Yearly plan
         runCatching {
             val method = SubscriptionSectionDefaultPlanFingerprint
-                .match(classDefBy(SubscriptionSectionDefaultPlanFingerprint.definingClass!!))
+                .match()
                 .method
 
             val idx = method.instructions.indexOfFirst {

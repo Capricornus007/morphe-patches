@@ -18,7 +18,7 @@ val twtAppUnlockSubscriptionPatch = bytecodePatch(
         // ── Layer 1: CustomerInfoMapperKt.map() — RC bridge spoof ─────────────
         runCatching {
             CustomerInfoMapFingerprint
-                .match(classDefBy(CustomerInfoMapFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             val returnIndex = instructions.indexOfLast {

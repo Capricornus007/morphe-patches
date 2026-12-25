@@ -17,7 +17,7 @@ val snipdUnlockPremiumPatch = bytecodePatch(
     execute {
         runCatching {
             CustomerInfoMapFingerprint
-                .match(classDefBy(CustomerInfoMapFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.apply {
             if (implementation == null) return@apply

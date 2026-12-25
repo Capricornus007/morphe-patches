@@ -36,7 +36,7 @@ val mlManagerUnlockProPatch = bytecodePatch(
     execute {
         // Force pro package check to always return true → unlocks pro tabs
         ProPackageCheckFingerprint
-            .match(classDefBy(ProPackageCheckFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -52,7 +52,7 @@ val mlManagerUnlockProPatch = bytecodePatch(
 
         // Suppress dontAllow callback → no LicenseActivity on license check failure
         LicenseDontAllowFingerprint
-            .match(classDefBy(LicenseDontAllowFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -61,7 +61,7 @@ val mlManagerUnlockProPatch = bytecodePatch(
 
         // Suppress server validation failure callback → no LicenseActivity on server error
         ServerValidationCallbackFingerprint
-            .match(classDefBy(ServerValidationCallbackFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

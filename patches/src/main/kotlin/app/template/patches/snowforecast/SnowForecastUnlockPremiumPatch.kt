@@ -181,7 +181,7 @@ val snowForecastUnlockPremiumPatch = bytecodePatch(
         """.trimIndent()
 
         CustomerInfoMapFingerprint
-            .match(classDefBy(CustomerInfoMapFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 val returnIndex = instructions.indexOfLast { it.opcode.name.startsWith("return-object") }
@@ -189,7 +189,7 @@ val snowForecastUnlockPremiumPatch = bytecodePatch(
             }
 
         val getActiveMethod = EntitlementInfosGetActiveFingerprint
-            .match(classDefBy(EntitlementInfosGetActiveFingerprint.definingClass!!))
+            .match()
             .method
         getActiveMethod.removeInstructions(0, getActiveMethod.instructions.count())
         getActiveMethod.addInstructions(
@@ -201,7 +201,7 @@ val snowForecastUnlockPremiumPatch = bytecodePatch(
         )
 
         val isActiveMethod = EntitlementInfoIsActiveFingerprint
-            .match(classDefBy(EntitlementInfoIsActiveFingerprint.definingClass!!))
+            .match()
             .method
         isActiveMethod.removeInstructions(0, isActiveMethod.instructions.count())
         isActiveMethod.addInstructions(
@@ -217,7 +217,7 @@ val snowForecastUnlockPremiumPatch = bytecodePatch(
             CustomerInfoGetAllPurchasedProductIdsFingerprint
         ).forEach { fingerprint ->
             fingerprint
-                .match(classDefBy(fingerprint.definingClass!!))
+                .match()
                 .method
                 .apply {
                     removeInstructions(0, instructions.count())

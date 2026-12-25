@@ -36,7 +36,7 @@ val unlockProPatch = bytecodePatch(
     execute {
         // Layer 1: PhUtils.a()Z — app-side gate
         PhUtilsIsPremiumFingerprint
-            .match(classDefBy(PhUtilsIsPremiumFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

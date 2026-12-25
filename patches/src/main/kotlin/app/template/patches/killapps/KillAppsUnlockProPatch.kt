@@ -35,7 +35,7 @@ val killAppsUnlockProPatch = bytecodePatch(
     execute {
         // ── Layer 1: App.isPro()Z — always return true ──────────────────────
         IsProFingerprint
-            .match(classDefBy(IsProFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -51,7 +51,7 @@ val killAppsUnlockProPatch = bytecodePatch(
 
         // ── Layer 2: SettingsHelper.getIsAppUpgraded()Z — always return true ─
         GetIsAppUpgradedFingerprint
-            .match(classDefBy(GetIsAppUpgradedFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

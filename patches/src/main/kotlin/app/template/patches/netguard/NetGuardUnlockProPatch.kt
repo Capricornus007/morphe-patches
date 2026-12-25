@@ -17,7 +17,7 @@ val netGuardUnlockProPatch = bytecodePatch(
         // Checks individual SKU keys (pro, pro1, support1, support2, donation, android.test.purchased).
         runCatching {
             IabIsPurchasedFingerprint
-                .match(classDefBy(IabIsPurchasedFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.addInstructions(
             0,
@@ -31,7 +31,7 @@ val netGuardUnlockProPatch = bytecodePatch(
         // Top-level gate used in ActivitySettings and ServiceSinkhole.
         runCatching {
             IabIsPurchasedAnyFingerprint
-                .match(classDefBy(IabIsPurchasedAnyFingerprint.definingClass!!))
+                .match()
                 .method
         }.getOrNull()?.addInstructions(
             0,

@@ -52,7 +52,7 @@ val caseTrackerUnlockProPatch = bytecodePatch(
         // data/c.a(String, boolean)Z — seeds StateFlow<z> on init.
         // Replace body: always return true.
         SharedPrefGetBooleanFingerprint
-            .match(classDefBy(SharedPrefGetBooleanFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -69,7 +69,7 @@ val caseTrackerUnlockProPatch = bytecodePatch(
         // ── Layer 2: isPro getter ─────────────────────────────────────────────
         // ads/x.a()Z — reads z.b (isPro) from StateFlow. Force true.
         IsProGetterFingerprint
-            .match(classDefBy(IsProGetterFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -86,7 +86,7 @@ val caseTrackerUnlockProPatch = bytecodePatch(
         // ── Layer 3: isSubscribed getter ──────────────────────────────────────
         // ads/x.c()Z — reads z.a (any paid tier). Force true.
         IsSubscribedGetterFingerprint
-            .match(classDefBy(IsSubscribedGetterFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -105,7 +105,7 @@ val caseTrackerUnlockProPatch = bytecodePatch(
         // Return kotlin.Unit immediately — must use return-object (not return-void)
         // since the method signature returns Object, not void.
         RefreshFromBackendFingerprint
-            .match(classDefBy(RefreshFromBackendFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

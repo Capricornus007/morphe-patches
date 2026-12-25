@@ -53,7 +53,7 @@ val qBitConnectUnlockPremiumPatch = bytecodePatch(
 
         // 1. Block the entry point — checkLicense() is static so match via classDefBy
         CheckLicenseFingerprint
-            .match(classDefBy(CheckLicenseFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 removeInstructions(0, instructions.count())
@@ -62,7 +62,7 @@ val qBitConnectUnlockPremiumPatch = bytecodePatch(
 
         // 2. Neutralise RSA signature verification
         ValidateResponseFingerprint
-            .match(classDefBy(ValidateResponseFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 removeInstructions(0, instructions.count())
@@ -71,7 +71,7 @@ val qBitConnectUnlockPremiumPatch = bytecodePatch(
 
         // 3. Suppress error dialog + app exit
         HandleErrorFingerprint
-            .match(classDefBy(HandleErrorFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 removeInstructions(0, instructions.count())
@@ -80,7 +80,7 @@ val qBitConnectUnlockPremiumPatch = bytecodePatch(
 
         // 4. Suppress paywall screen launch
         StartPaywallActivityFingerprint
-            .match(classDefBy(StartPaywallActivityFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 removeInstructions(0, instructions.count())
@@ -88,7 +88,7 @@ val qBitConnectUnlockPremiumPatch = bytecodePatch(
             }
 
         ApplicationAttachBaseContextFingerprint
-            .match(classDefBy(ApplicationAttachBaseContextFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 clearBody()

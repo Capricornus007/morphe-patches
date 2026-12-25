@@ -73,7 +73,7 @@ private val inmigreatBypassLicensePatch = bytecodePatch(
 
     execute {
         CheckLicenseFingerprint
-            .match(classDefBy(CheckLicenseFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 removeInstructions(0, instructions.count())

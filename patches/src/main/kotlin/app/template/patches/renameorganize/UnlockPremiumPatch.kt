@@ -33,7 +33,7 @@ val unlockPremiumPatch = bytecodePatch(
     execute {
         // ── f5.c.n0 — master isPremium gate ───────────────────────────────────
         IsPremiumFingerprint
-            .match(classDefBy(IsPremiumFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply

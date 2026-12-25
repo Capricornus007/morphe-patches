@@ -41,7 +41,7 @@ val mindicatorRemoveAdsPatch = bytecodePatch(
     execute {
         // ── Layer 1: c.f0(Activity)Z — always return false (no show) ─────────
         ShowInterstitialFingerprint
-            .match(classDefBy(ShowInterstitialFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -57,7 +57,7 @@ val mindicatorRemoveAdsPatch = bytecodePatch(
 
         // ── Layer 2: c.A(Context, I)V — skip interstitial load ───────────────
         LoadInterstitialFingerprint
-            .match(classDefBy(LoadInterstitialFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
@@ -66,7 +66,7 @@ val mindicatorRemoveAdsPatch = bytecodePatch(
 
         // ── Layer 3: c.W(Activity,I,b,k)View — skip exit native ad load ──────
         LoadExitNativeAdFingerprint
-            .match(classDefBy(LoadExitNativeAdFingerprint.definingClass!!))
+            .match()
             .method
             .apply {
                 if (implementation == null) return@apply
